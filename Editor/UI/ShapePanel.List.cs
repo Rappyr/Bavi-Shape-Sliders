@@ -118,6 +118,8 @@ namespace BaviShapeSliders
                 }
                 if (colors) MeshBar(r, line.Section);
             }
+            // More rows below the last one shown: a fade and a small arrow (the owner: a hint that the list scrolls).
+            if (bar && _scroll < total - viewHeight - 0.5f) SliderGui.MoreBelow(new Rect(0f, 0f, clip.width, clip.height));
             GUI.EndClip();
             EditorGUIUtility.hierarchyMode = hierarchy;
             EditorGUI.indentLevel = indent;
@@ -190,7 +192,7 @@ namespace BaviShapeSliders
 
         void DrawSectionLine(Rect r, ShapeListModel.Line line)
         {
-            SliderGui.Fill(r, SliderGui.CardHeaderFill);
+            SliderGui.HeadingBand(r, SliderGui.SectionFill);
             bool open = !line.Folded;
             bool foldable = !_model.Filtering;
             bool now = open;
@@ -211,7 +213,7 @@ namespace BaviShapeSliders
         {
             float indent = line.Depth * SliderGui.Indent;
             Rect strip = new Rect(r.x + indent, r.y, r.width - indent, r.height);
-            SliderGui.Fill(strip, SliderGui.CaptionFill);
+            SliderGui.HeadingBand(strip, SliderGui.HeadingFill);
             bool open = !line.Folded;
             bool foldable = line.Count > 0 && !_model.Filtering;
             bool now = open;
@@ -303,8 +305,7 @@ namespace BaviShapeSliders
                 if (showSlider)
                 {
                     EditorGUI.BeginChangeCheck();
-                    float raw = SliderGui.TickSlider(SliderGui.Middle(slider, SliderGui.LineHeight), value, min, max,
-                        SliderPrefs.Snap == SnapMode.Ticks);
+                    float raw = SliderGui.TickSlider(SliderGui.Middle(slider, SliderGui.LineHeight), value, min, max, SliderPrefs.Snap);
                     if (EditorGUI.EndChangeCheck())
                     {
                         SnapMode mode = ShapeSnap.Effective(SliderPrefs.Snap, EditorGUI.actionKey);

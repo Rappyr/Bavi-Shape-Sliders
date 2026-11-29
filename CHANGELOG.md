@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1] - 2026-11-29
+
+- Snapping: new **0 and 100** setting, now the default.
+- Row shading is off by default.
+- Quieter category headings, set apart by a line; a small arrow when the list has more rows below.
+
 ## [1.0.0] - 2026-11-29
 
 First release.

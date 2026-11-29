@@ -163,7 +163,48 @@ namespace BaviShapeSliders
         static GUIStyle _dimLabel;
         public static GUIStyle DimLabelStyle => _dimLabel ??= new GUIStyle(EditorStyles.label) { normal = { textColor = DimText } };
 
-        /// <summary>Every other row a shade lighter, so a long list reads across (the owner, 2026-11-29).</summary>
+        /// <summary>
+        /// A category heading's fill: barely apart from the list, so a heading reads as a quiet band. It was the box
+        /// caption's gray, which stood out more than anything else in the panel (the owner, 2026-11-29).
+        /// </summary>
+        public static Color HeadingFill => Pro ? new Color(1f, 1f, 1f, 0.03f) : new Color(0f, 0f, 0f, 0.035f);
+
+        /// <summary>A mesh's section heading (several meshes listed apart): one step stronger than a category's.</summary>
+        public static Color SectionFill => Pro ? new Color(1f, 1f, 1f, 0.065f) : new Color(0f, 0f, 0f, 0.07f);
+
+        /// <summary>The dark line along the top of every heading, so headings one under another stay apart.</summary>
+        public static Color HeadingRule => Pro ? new Color(0f, 0f, 0f, 0.38f) : new Color(0f, 0f, 0f, 0.16f);
+
+        /// <summary>A heading's band: its fill and the dark line along its top.</summary>
+        public static void HeadingBand(Rect r, Color fill)
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            EditorGUI.DrawRect(r, fill);
+            EditorGUI.DrawRect(new Rect(r.x, r.y, r.width, 1f), HeadingRule);
+        }
+
+        /// <summary>
+        /// The foot of a list with more rows below: a soft shadow along the bottom edge, with a small arrow down in the
+        /// middle. <paramref name="r"/> is the list's visible area.
+        /// </summary>
+        public static void MoreBelow(Rect r)
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            const int shade = 8;
+            var c = new Color(0f, 0f, 0f, 0f);
+            float most = Pro ? 0.32f : 0.12f;
+            for (int i = 0; i < shade; i++)
+            {
+                float t = (i + 1) / (float)shade;
+                c.a = most * t * t;
+                EditorGUI.DrawRect(new Rect(r.x, r.yMax - shade + i, r.width, 1f), c);
+            }
+            // In the last row's bottom margin, under its slider's track and thumb.
+            float cx = Mathf.Round(r.center.x), y = r.yMax - 5f;
+            for (int k = 0; k < 4; k++) EditorGUI.DrawRect(new Rect(cx - 3f + k, y + k, 7f - 2f * k, 1f), TitleText);
+        }
+
+        /// <summary>Every other row a shade lighter, so a long list reads across (off by default since 1.0.1).</summary>
         public static Color AlternateRow => Pro ? new Color(1f, 1f, 1f, 0.028f) : new Color(0f, 0f, 0f, 0.035f);
 
         /// <summary>A value Unity or VRChat will not use (outside 0 to 100): the number field takes this tint.</summary>
@@ -226,19 +267,20 @@ namespace BaviShapeSliders
         }
 
         /// <summary>
-        /// The Mesh Editor's slider: tick marks at the ends, the quarters and 0 (taller at the ends and 0), drawn under
-        /// Unity's horizontal slider. Returns the slider's raw value; the caller snaps it.
+        /// The Mesh Editor's slider: tick marks where the snapping lands (Ticks: the ends, the quarters and 0; 0 and 100:
+        /// the ends, 0 and ±100; none for Off and the steps), taller at the ends, 0 and ±100, drawn under Unity's
+        /// horizontal slider. Returns the slider's raw value; the caller snaps it.
         /// </summary>
-        public static float TickSlider(Rect r, float value, float min, float max, bool showTicks)
+        public static float TickSlider(Rect r, float value, float min, float max, SnapMode snap)
         {
-            if (showTicks && Event.current.type == EventType.Repaint && max > min)
+            if (Event.current.type == EventType.Repaint && max > min)
             {
                 const float thumbHalf = 6f;
                 float left = r.x + thumbHalf, width = r.width - thumbHalf * 2f;
-                foreach (float t in ShapeSnap.Ticks(min, max))
+                foreach (float t in ShapeSnap.Ticks(min, max, snap))
                 {
                     float x = Mathf.Round(left + (t - min) / (max - min) * width);
-                    bool major = Mathf.Approximately(t, min) || Mathf.Approximately(t, max) || Mathf.Approximately(t, 0f);
+                    bool major = ShapeSnap.IsMajorTick(t, min, max, snap);
                     float h = major ? 8f : 4f;
                     EditorGUI.DrawRect(new Rect(x, r.center.y - h * 0.5f, 1f, h), TickColor);
                 }

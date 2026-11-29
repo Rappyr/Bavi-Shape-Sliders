@@ -18,5 +18,10 @@ namespace BaviShapeSliders
         Every10 = 4,
         /// <summary>Multiples of 25.</summary>
         Every25 = 5,
+        /// <summary>
+        /// Snaps to 0 and 100 (and -100, and the range's ends) when within a few units: none and full, the values a
+        /// shape is most often set to. The default since 1.0.1 (the owner: the most useful setting, beside 5 or 10).
+        /// </summary>
+        ZeroAndFull = 6,
     }
 }

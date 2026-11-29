@@ -23,8 +23,8 @@ namespace BaviShapeSliders
         {
             get
             {
-                int v = EditorPrefs.GetInt(P + "Snap", (int)SnapMode.Ticks);
-                return System.Enum.IsDefined(typeof(SnapMode), v) ? (SnapMode)v : SnapMode.Ticks;
+                int v = EditorPrefs.GetInt(P + "Snap", (int)ShapeSnap.Default);
+                return System.Enum.IsDefined(typeof(SnapMode), v) ? (SnapMode)v : ShapeSnap.Default;
             }
             set => EditorPrefs.SetInt(P + "Snap", (int)value);
         }
@@ -74,10 +74,10 @@ namespace BaviShapeSliders
             set => EditorPrefs.SetBool(P + "StartFolded", value);
         }
 
-        /// <summary>Every other row a shade lighter.</summary>
+        /// <summary>Every other row a shade lighter. Off by default since 1.0.1 (the owner: the contrast makes it hard to focus).</summary>
         public static bool RowShading
         {
-            get => EditorPrefs.GetBool(P + "RowShading", true);
+            get => EditorPrefs.GetBool(P + "RowShading", false);
             set => EditorPrefs.SetBool(P + "RowShading", value);
         }
 
