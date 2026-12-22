@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 2026-12-21
+
+- **Save as Clip:** save a mesh's shape values as an animation clip, straight from the list: the non-zero, all or shown
+  values, or one shape from its ⋮ menu.
+- **Leave shapes out of clips:** click the clip icon on a category (lashes, pupils, face shape) and it stays out of every
+  clip you save from that mesh. For one shape, use its ⋮ menu. Remembered for each mesh.
+- **Clips window:** the clips your avatar uses for this mesh. Preview one, paste its values onto the mesh, or edit it with
+  the same sliders.
+- The panel fits a narrow inspector.
+- Fixed: Copy no longer includes separator shapes when Categories is off.
+
 ## [1.0.1] - 2026-11-29
 
 - Snapping: new **0 and 100** setting, now the default.

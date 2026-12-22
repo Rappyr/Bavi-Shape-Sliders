@@ -221,20 +221,35 @@ namespace BaviShapeSliders
 
             bool slider = line.Row != null && line.Row.MarkerMoves;
             float right = slider ? ValueColumnsWidth(strip.width, showSlider) : 0f;
-            Rect title = new Rect(strip.x + 18f, strip.y, strip.width - 18f - right - 70f, strip.height);
+            Rect title = new Rect(strip.x + 18f, strip.y, strip.width - 18f - right - 70f - ClipStateIcon.Width, strip.height);
             string tip = line.Row != null
                 ? "The shape \"" + line.Row.Name + "\" heads this category." + (slider ? " It moves vertices, so it keeps its slider." : string.Empty)
                 : "VRChat's shapes: their names start with \"vrc.\".";
             GUI.Label(title, new GUIContent(SliderGui.Ellipsize(line.Title, SliderGui.HeadingTitleStyle, title.width), tip), SliderGui.HeadingTitleStyle);
             if (line.Folded || _model.Filtering)
-                GUI.Label(new Rect(title.xMax, strip.y, 66f, strip.height), line.Count == 1 ? "1 shape" : line.Count + " shapes", SliderGui.DimMiniRightStyle);
+                GUI.Label(new Rect(title.xMax + ClipStateIcon.Width, strip.y, 66f, strip.height), line.Count == 1 ? "1 shape" : line.Count + " shapes", SliderGui.DimMiniRightStyle);
             if (foldable && Event.current.type == EventType.MouseDown && Event.current.button == 0 && title.Contains(Event.current.mousePosition))
             {
                 now = !open;
                 Event.current.Use();
             }
             if (now != open) SetFolded(line.FoldKey, !now);
+            DrawHeadingClipIcon(new Rect(title.xMax, strip.y, ClipStateIcon.Width, strip.height), line);
             if (slider) DrawValueColumns(new Rect(strip.xMax - right, strip.y, right, strip.height), line.Row, showSlider);
+        }
+
+        /// <summary>The clip icon of a category: a click leaves all its shapes out of the clips saved from the mesh, or takes them back.</summary>
+        void DrawHeadingClipIcon(Rect r, ShapeListModel.Line line)
+        {
+            if (!_categoryRows.TryGetValue(line.FoldKey, out var rows) || rows.Count == 0) return;
+            int left = 0;
+            foreach (var row in rows) if (row.LeftOut) left++;
+            var state = left == 0 ? ClipStateIcon.State.Saved : left == rows.Count ? ClipStateIcon.State.LeftOut : ClipStateIcon.State.Some;
+            string shapes = rows.Count == 1 ? "this shape" : "these " + rows.Count + " shapes";
+            string tip = left == 0 ? "Saved in clips. Click to leave " + shapes + " out of the clips you save from this mesh."
+                : left == rows.Count ? "Left out of clips. Click to include " + shapes + " in clips again."
+                : left + " of " + rows.Count + " shapes are left out of clips. Click to leave all of them out.";
+            if (ClipStateIcon.Button(r, state, tip)) LeftOutShapes.Set(rows, left < rows.Count);
         }
 
         /// <summary>The name keeps this much room before the slider gets any.</summary>
@@ -260,7 +275,8 @@ namespace BaviShapeSliders
             float right = ValueColumnsWidth(r.width, showSlider);
             bool badge = row.Members.Count > 1 || row.DrivenFollowers > 0;
             float badgeWidth = badge ? 28f : 0f;
-            Rect name = new Rect(r.x + indent, r.y, Mathf.Max(0f, r.width - indent - right - badgeWidth - 4f), r.height);
+            float iconWidth = row.LeftOut ? ClipStateIcon.Width : 0f;
+            Rect name = new Rect(r.x + indent, r.y, Mathf.Max(0f, r.width - indent - right - badgeWidth - iconWidth - 4f), r.height);
 
             // Unity's property scope for the listed mesh's weight: bold for a prefab override, the Animation window's
             // tint, and Unity's own right-click menu (Copy, Paste, Revert, Add Key).
@@ -274,9 +290,13 @@ namespace BaviShapeSliders
             if (badge)
             {
                 bool mixed = row.IsMixed;
-                GUI.Label(new Rect(name.xMax, r.y, badgeWidth, r.height), new GUIContent("+" + (row.Members.Count - 1), label.tooltip),
+                GUI.Label(new Rect(name.xMax + iconWidth, r.y, badgeWidth, r.height), new GUIContent("+" + (row.Members.Count - 1), label.tooltip),
                     mixed ? SliderGui.WarningMiniStyle : SliderGui.DimMiniStyle);
             }
+            if (!row.LeftOut) ClipStateIcon.Reserve();
+            else if (ClipStateIcon.Button(new Rect(name.xMax, r.y, iconWidth, r.height), ClipStateIcon.State.LeftOut,
+                    "Left out of clips. Click to include this shape in clips again."))
+                LeftOutShapes.Set(new[] { row }, false);
             DrawValueColumns(new Rect(r.xMax - right, r.y, right, r.height), row, showSlider);
             if (prop != null) EditorGUI.EndProperty();
         }
@@ -368,7 +388,9 @@ namespace BaviShapeSliders
             var report = ShapeChanges.SetRow(row, value);
             if (group >= 0) ShapeChanges.EndUndo(group);
             if (report.Animated > 0)
-                SetStatus("The clip being previewed animates this shape: turn on recording in the Animation window to change it.", true);
+                SetStatus(ClipPreview.Active
+                    ? "The Clips window shows a clip on the avatar: turn off its preview, or press Done, to change this shape here."
+                    : "The clip being previewed animates this shape: turn on recording in the Animation window to change it.", true);
         }
     }
 }

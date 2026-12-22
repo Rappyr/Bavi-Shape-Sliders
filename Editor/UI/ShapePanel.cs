@@ -71,21 +71,32 @@ namespace BaviShapeSliders
             margin = new RectOffset(14, 0, 1, 4), padding = new RectOffset(6, 6, 5, 6),
         };
 
+        // Each category's shapes, by its fold key: its clip icon acts on all of them, also while a search shows a few.
+        readonly Dictionary<string, List<ShapeRow>> _categoryRows = new Dictionary<string, List<ShapeRow>>();
+
         public ShapePanel(Editor owner)
         {
             _owner = owner;
             Undo.undoRedoPerformed += Repaint;
             EditorApplication.hierarchyChanged += MarkDirty;
+            LeftOutShapes.Changed += LeftOutChanged;
         }
 
         public void Dispose()
         {
             Undo.undoRedoPerformed -= Repaint;
             EditorApplication.hierarchyChanged -= MarkDirty;
+            LeftOutShapes.Changed -= LeftOutChanged;
             if (_dragGroup >= 0) { ShapeChanges.EndUndo(_dragGroup); _dragGroup = -1; }
         }
 
         void Repaint() => _owner.Repaint();
+
+        void LeftOutChanged()
+        {
+            if (_table != null) LeftOutShapes.Assign(_table);
+            Repaint();
+        }
 
         void MarkDirty()
         {
@@ -132,6 +143,11 @@ namespace BaviShapeSliders
             _table = ShapeTable.Build(listed, followers, SliderPrefs.Sync, r => AvatarScope.PathUnder(_root, r.transform), leaveDriven);
             bool categories = SliderPrefs.ShowCategories;
             _table.AssignCategories(categories && SliderPrefs.SeparatorCategories, categories && SliderPrefs.VrcCategory);
+            LeftOutShapes.Assign(_table);
+            _categoryRows.Clear();
+            foreach (var row in _table.Rows)
+                if (row.CategoryId >= 0 && !_categoryRows.ContainsKey(ShapeListModel.FoldKeyOf(row)))
+                    _categoryRows[ShapeListModel.FoldKeyOf(row)] = LeftOutShapes.CategoryRows(_table, row.Section, row.CategoryId);
             if (_table.Listed.Count < 2) _sharedOnly = false;
 
             _shared.Clear();
@@ -266,7 +282,25 @@ namespace BaviShapeSliders
             DrawList();
             DrawFoot();
             EditorGUILayout.EndVertical();
+            HandleClipDrop(GUILayoutUtility.GetLastRect());
             EditorGUI.indentLevel = indent;
+        }
+
+        /// <summary>A clip dragged from the Project window onto the panel opens the Clips window with it (nothing is written).</summary>
+        void HandleClipDrop(Rect box)
+        {
+            Event e = Event.current;
+            if ((e.type != EventType.DragUpdated && e.type != EventType.DragPerform) || !box.Contains(e.mousePosition)) return;
+            AnimationClip clip = ClipsWindow.DraggedClip();
+            if (clip == null || _table == null || _table.Listed.Count == 0) return;
+            DragAndDrop.visualMode = DragAndDropVisualMode.Link;
+            if (e.type == EventType.DragPerform)
+            {
+                DragAndDrop.AcceptDrag();
+                SkinnedMeshRenderer mesh = _table.Listed[0];
+                EditorApplication.delayCall += () => ClipsWindow.Open(mesh, clip);
+            }
+            e.Use();
         }
 
         void DrawSyncRow()
@@ -305,7 +339,8 @@ namespace BaviShapeSliders
         /// <summary>
         /// The row over the list: the search; Non-Zero and Shared (several meshes selected); Categories, Expand All and
         /// Collapse All joined; the Settings button. The same controls in every pass of a frame; when the buttons would leave the
-        /// search under <see cref="LeastSearchWidth"/>, the search takes a row of its own.
+        /// search under <see cref="LeastSearchWidth"/>, the search takes a separate row, with the filters beside it when they do
+        /// not fit on the second.
         /// </summary>
         void DrawToolbar()
         {
@@ -325,11 +360,16 @@ namespace BaviShapeSliders
             float wCollapse = SliderGui.Width(mini, collapse.text) + 10f;
             float wExpand = SliderGui.Width(mini, expand.text) + 10f;
 
+            // Narrower still: the filters sit beside the search, or Categories would cover them.
+            bool filtersUp = twoRows && width < wCat + wExpand + wCollapse + wGear + wShared + wNonZero + 8f;
+
             Rect search;
             Rect r = EditorGUILayout.GetControlRect();
+            Rect top = r;
             if (twoRows)
             {
-                search = new Rect(r.x, r.y + 1f, r.width, r.height - 1f);
+                float filters = filtersUp ? wNonZero + wShared + 4f : 0f;
+                search = new Rect(r.x, r.y + 1f, r.width - filters, r.height - 1f);
                 r = EditorGUILayout.GetControlRect();
             }
             else search = default;
@@ -343,8 +383,8 @@ namespace BaviShapeSliders
             if (twoRows)
             {
                 // The filters at the left of the second row, the fold buttons and ⚙ at its right.
-                nz = new Rect(r.x, r.y, wNonZero, r.height);
-                shared = new Rect(nz.xMax, r.y, wShared, r.height);
+                nz = new Rect(filtersUp ? top.xMax - wNonZero - wShared : r.x, filtersUp ? top.y : r.y, wNonZero, r.height);
+                shared = new Rect(nz.xMax, nz.y, wShared, r.height);
             }
             else
             {

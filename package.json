@@ -1,8 +1,8 @@
 {
   "name": "com.bavi.shapesliders",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "displayName": "Bavi Shape Sliders",
-  "description": "Blendshape sliders in the Skinned Mesh Renderer's inspector: same-named shapes synced across the avatar's meshes and recorded in animations, search and categories, snapping, values past 0 and 100, copy and paste by name. A companion to Bavi-Geometry Tools; installs on its own.",
+  "description": "Blendshape sliders in the Skinned Mesh Renderer's inspector: same-named shapes synced across the avatar's meshes and recorded in animations, search and categories, snapping, values past 0 and 100, copy and paste by name, shape values saved as animation clips. A companion to Bavi-Geometry Tools; installs on its own.",
   "unity": "2022.3",
   "type": "tool",
   "author": {

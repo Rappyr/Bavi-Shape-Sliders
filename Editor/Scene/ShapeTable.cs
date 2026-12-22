@@ -127,6 +127,18 @@ namespace BaviShapeSliders
             }
         }
 
+        /// <summary>
+        /// A separator shape that moves nothing: never copied or saved. Told by its name and its vertices, so it does not
+        /// depend on whether the list shows categories.
+        /// </summary>
+        public static bool IsEmptySeparator(ShapeRow row)
+        {
+            if (!ShapeCategories.IsMarker(row.Name)) return false;
+            var buffers = new Dictionary<Mesh, Vector3[][]>();
+            foreach (var m in row.Members) if (Moves(m, buffers)) return false;
+            return true;
+        }
+
         // Whether a separator moves vertices reads every vertex of every frame: kept per mesh and shape, since the
         // window builds its table again on every hierarchy change. A mesh edited in place keeps its answer until the
         // next domain reload; only separators are asked, and only to decide whether their heading has a slider.

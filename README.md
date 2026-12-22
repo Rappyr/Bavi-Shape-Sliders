@@ -28,6 +28,9 @@ Open a mesh's **BlendShapes** foldout as usual:
 - **Search**, **categories** from the creator's separator shapes, a **VRC** category, **Non-Zero** and **Shared** filters.
 - **Snapping**, and values past 0 and 100.
 - **Copy** and **Paste** shape values by name.
+- **Save as Clip:** the shape values as an animation clip, straight from the list. Click the clip icon on a category to
+  keep it (lashes, face shape) out of the clips you save.
+- **Clips…:** preview, paste from and edit the clips your avatar uses for this mesh.
 
 To use Unity's own list instead: **Default Unity List** in the panel's ⋮ menu.
 

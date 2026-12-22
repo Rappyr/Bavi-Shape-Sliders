@@ -140,7 +140,7 @@ namespace BaviShapeSliders
             var seen = new HashSet<string>();
             foreach (var row in rows)
             {
-                if (row.IsMarker && !row.MarkerMoves) continue;
+                if (ShapeTable.IsEmptySeparator(row)) continue;
                 float v = row.Value;
                 if (nonZeroOnly && v == 0f) continue;
                 if (!seen.Add(row.Name)) continue;

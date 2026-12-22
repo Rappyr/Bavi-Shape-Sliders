@@ -43,6 +43,9 @@ namespace BaviShapeSliders
         /// <summary>How many of the listed (selected) meshes have a shape of this name: the Shared filter shows 2 or more.</summary>
         public int OnListedMeshes = 1;
 
+        /// <summary>Left out of the clips saved from the selected meshes (LeftOutShapes sets it).</summary>
+        public bool LeftOut;
+
         public ShapeRow(string name) { Name = name; }
 
         string _searchKey;
