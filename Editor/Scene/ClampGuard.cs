@@ -59,7 +59,7 @@ namespace BaviShapeSliders
             KeepOff = true;
             if (!PlayerSettings.legacyClampBlendShapeWeights) return;
             PlayerSettings.legacyClampBlendShapeWeights = false;
-            Debug.Log("[Shape Sliders] A shape value outside 0 to 100 was set, so Clamp BlendShapes (Player Settings) is now off " +
+            Debug.Log("[ShapeList+] A shape value outside 0 to 100 was set, so Clamp BlendShapes (Player Settings) is now off " +
                       "in Edit Mode, and on again in Play Mode. VRChat clamps shape values to 0 to 100 when the avatar is uploaded.");
         }
 

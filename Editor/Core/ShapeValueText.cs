@@ -17,7 +17,9 @@ namespace BaviShapeSliders
     public static class ShapeValueText
     {
         public const int Format = 1;
-        public const string Magic = "# Bavi Shape Sliders: shape values, format ";
+        public const string Magic = "# Bavi ShapeList+: shape values, format ";
+        /// <summary>The first line up to 1.1.0, the tool's name before: still read.</summary>
+        internal const string OldMagic = "# Bavi Shape Sliders: shape values, format ";
 
         public struct Entry
         {
@@ -63,8 +65,9 @@ namespace BaviShapeSliders
                 // A comment starts with '#' and has no tab: a shape whose name starts with '#' is still read.
                 if (trimmed.StartsWith("#") && line.IndexOf('\t') < 0)
                 {
-                    if (trimmed.StartsWith(Magic) &&
-                        int.TryParse(trimmed.Substring(Magic.Length).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int f))
+                    string magic = trimmed.StartsWith(OldMagic) ? OldMagic : Magic;
+                    if (trimmed.StartsWith(magic) &&
+                        int.TryParse(trimmed.Substring(magic.Length).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int f))
                         result.FormatNumber = f;
                     else if (trimmed.StartsWith("# From:"))
                         result.Source = trimmed.Substring("# From:".Length).Trim();

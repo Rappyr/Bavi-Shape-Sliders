@@ -17,3 +17,4 @@ keep .git/
 keep .github/
 keep .gitattributes
 keep .gitignore
+keep Documentation~/     the features page the README links to

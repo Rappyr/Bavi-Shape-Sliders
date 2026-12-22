@@ -97,6 +97,6 @@ jobs:
             ${{ env.packagePath }}/package.json
           tag_name: ${{ env.version }}
           target_commitish: ${{ github.sha }}
-          name: Bavi Shape Sliders ${{ env.version }}
+          name: Bavi ShapeList+ ${{ env.version }}
           body_path: notes.md
           draft: ${{ inputs.draft }}

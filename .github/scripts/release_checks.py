@@ -1,4 +1,4 @@
-"""Release checks for Bavi Shape Sliders: nothing sensitive, only the listed files ship, the credits are there.
+"""Release checks for Bavi ShapeList+: nothing sensitive, only the listed files ship, the credits are there.
 
     python -I .github/scripts/release_checks.py [ROOT] [--private-term TEXT ...]
     python -I .github/scripts/release_checks.py ROOT --stage DEST

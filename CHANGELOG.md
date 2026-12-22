@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1] - 2026-12-21
+
+- **New name: Bavi ShapeList+**, formerly Bavi Shape Sliders. It updates as usual, and your settings stay.
+- Its menu on the Skinned Mesh Renderer (⋮) is now **ShapeList+**.
+- New README, and a page that explains each feature.
+
 ## [1.1.0] - 2026-12-21
 
 - **Save as Clip:** save a mesh's shape values as an animation clip, straight from the list: the non-zero, all or shown

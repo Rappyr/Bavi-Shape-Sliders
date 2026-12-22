@@ -50,7 +50,7 @@ namespace BaviShapeSliders
         double _statusTime;
 
         static readonly GUIContent BlendShapesLabel = new GUIContent("BlendShapes",
-            "The renderer's blendshapes, with Bavi Shape Sliders: same-named shapes on the avatar's other meshes are synced.");
+            "The renderer's blendshapes, with Bavi ShapeList+: same-named shapes on the avatar's other meshes are synced.");
         static readonly GUIContent SyncLabel = new GUIContent("Sync by name",
             "On: a change also sets the shape of exactly the same name on every synced mesh of the avatar, to the same value.");
         static readonly GUIContent NonZeroContent = new GUIContent("Non-Zero", "Show only shapes whose value is not 0.");

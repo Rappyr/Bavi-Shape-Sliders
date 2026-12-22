@@ -65,7 +65,7 @@ namespace BaviShapeSliders
         /// <summary>Repaints while the Animation window previews, so the sliders follow the clip.</summary>
         public override bool RequiresConstantRepaint() => AnimationMode.InAnimationMode();
 
-        // ── The component's ⋮: Default Unity List or Bavi Shape Sliders; the one shown now is grayed ──
+        // ── The component's ⋮: Default Unity List or Bavi ShapeList+; the one shown now is grayed ──
 
         [MenuItem(MenuPaths.DefaultUnityList)]
         static void ShowDefaultUnityList() => SliderPrefs.PanelOn = false;
