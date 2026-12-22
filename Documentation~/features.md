@@ -1,7 +1,7 @@
 # Bavi ShapeList+: features
 
 How each feature works, with its options and limits. To install the package, see the
-[main page](https://github.com/Rappyr/Bavi-Shape-Sliders#install).
+[main page](https://github.com/Rappyr/Bavi-ShapeListPlus#install).
 
 Everything here is in the **BlendShapes** foldout of the Skinned Mesh Renderer's inspector. Select a mesh to see it. Undo
 works for shape values and for clip edits.
@@ -32,7 +32,7 @@ which.
 
 ### Choose the synced meshes
 
-<img src="https://raw.githubusercontent.com/Rappyr/Bavi-Shape-Sliders/main/.github/media/sync-groups.png" width="830" alt="Choose which meshes are synced. The pull-down lists the avatar and the outfit as groups. The outfit is open, and Waist belt2 is not ticked, so it keeps its values. Below, an orange +4 beside Waist_wide shows that the values differ, and Match Meshes makes them the same.">
+<img src="https://raw.githubusercontent.com/Rappyr/Bavi-ShapeListPlus/main/.github/media/sync-groups.png" width="830" alt="Choose which meshes are synced. The pull-down lists the avatar and the outfit as groups. The outfit is open, and Waist belt2 is not ticked, so it keeps its values. Below, an orange +4 beside Waist_wide shows that the values differ, and Match Meshes makes them the same.">
 
 By default, all meshes of the avatar are synced. Open the **N meshes synced** pull-down to change that. It lists the avatar's
 other meshes in groups: the avatar's meshes, each outfit prefab, and each other child object. Tick a group to sync all of
@@ -50,7 +50,7 @@ skirt.
 
 Animates a shape on the body and the outfit together, for example for a body slider in your avatar's menu.
 
-<img src="https://raw.githubusercontent.com/Rappyr/Bavi-Shape-Sliders/main/.github/media/recording.png" width="830" alt="Record one slider, key every mesh. Waist_wide is moved to 100 while the Animation window records, and the body, skirt, top and three belts each have a key at that frame.">
+<img src="https://raw.githubusercontent.com/Rappyr/Bavi-ShapeListPlus/main/.github/media/recording.png" width="830" alt="Record one slider, key every mesh. Waist_wide is moved to 100 while the Animation window records, and the body, skirt, top and three belts each have a key at that frame.">
 
 1. Press record in Unity's Animation window.
 2. Move a slider. Every synced mesh gets a key at the same value, also a mesh that already had that value.
@@ -62,7 +62,7 @@ so.
 
 Finds a shape in a long list.
 
-<img src="https://raw.githubusercontent.com/Rappyr/Bavi-Shape-Sliders/main/.github/media/filter.gif" width="830" alt="Filter hundreds of shapes in two ways. By search: mouth wa is typed, only the matching shapes stay, and mouth_wa_1 opens the mouth. By category: the heading PUPIL is opened, and pupil_white inside it changes the pupils.">
+<img src="https://raw.githubusercontent.com/Rappyr/Bavi-ShapeListPlus/main/.github/media/filter.gif" width="830" alt="Filter hundreds of shapes in two ways. By search: mouth wa is typed, only the matching shapes stay, and mouth_wa_1 opens the mouth. By category: the heading PUPIL is opened, and pupil_white inside it changes the pupils.">
 
 **Search** takes words in any order. Upper and lower case, full-width characters and separators (`_ - .` and space) do not
 count, so `mouth wa` finds `mouth_wa_1`.
@@ -133,7 +133,7 @@ For one shape, its ⋮ menu has **Copy Value** and **Paste Value**.
 
 *New in 1.1.0.* Saves shape values as an animation clip, without the Animation window.
 
-<img src="https://raw.githubusercontent.com/Rappyr/Bavi-Shape-Sliders/main/.github/media/clips.png" width="830" alt="Save an expression as a clip. The same smile is saved both ways. With the PUPIL category saved, the smile brings heart pupils back. With PUPIL left out, she smiles and her pupils stay as they are. Below, the clip Smile is edited with sliders in the Clips window.">
+<img src="https://raw.githubusercontent.com/Rappyr/Bavi-ShapeListPlus/main/.github/media/clips.png" width="830" alt="Save an expression as a clip. The same smile is saved both ways. With the PUPIL category saved, the smile brings heart pupils back. With PUPIL left out, she smiles and her pupils stay as they are. Below, the clip Smile is edited with sliders in the Clips window.">
 
 1. Make the face or body with the sliders.
 2. Press **Save as Clip ▾** under the list, and choose which values to save.
@@ -171,7 +171,7 @@ edited copy with the same shapes uses the same choice.
 
 *New in 1.1.0.* Shows, edits and takes values from the clips your avatar uses for the selected mesh.
 
-<img src="https://raw.githubusercontent.com/Rappyr/Bavi-Shape-Sliders/main/.github/media/clips-window.gif" width="830" alt="Preview and edit clips in the Clips window. Happy is shown on the avatar, Blink is stepped through its three key frames, and the mouth of Wink is opened with a slider.">
+<img src="https://raw.githubusercontent.com/Rappyr/Bavi-ShapeListPlus/main/.github/media/clips-window.gif" width="830" alt="Preview and edit clips in the Clips window. Happy is shown on the avatar, Blink is stepped through its three key frames, and the mouth of Wink is opened with a slider.">
 
 Open it with **Clips…** under the list, or drop a clip on the list. At the left are the avatar's clips that key this mesh.
 Search there to find the project's other clips too.
@@ -220,4 +220,4 @@ Bavi ShapeList+** in the Skinned Mesh Renderer's ⋮ menu.
 Unity's features work in both lists: a prefab override is bold with a blue bar, an animated shape has the Animation window's
 tint, and a right-click on a row opens Unity's menu.
 
-[Back to the main page](https://github.com/Rappyr/Bavi-Shape-Sliders#readme)
+[Back to the main page](https://github.com/Rappyr/Bavi-ShapeListPlus#readme)

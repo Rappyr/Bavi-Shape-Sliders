@@ -4,9 +4,9 @@ Bavi ShapeList+ syncs blendshapes across the meshes of a VRChat avatar. Change a
 same name on the outfit change with it. It is free, and takes the place of Unity's list in the
 **Skinned Mesh Renderer's inspector**. Formerly Bavi Shape Sliders.
 
-**[Add it with the VRChat Creator Companion](https://rappyr.github.io/Bavi-Geometry-VPM/)** · [Install](#install) · [All features](https://github.com/Rappyr/Bavi-Shape-Sliders/blob/main/Documentation~/features.md) · [Download](https://github.com/Rappyr/Bavi-Shape-Sliders/releases) · [What's new](CHANGELOG.md)
+**[Add it with the VRChat Creator Companion](https://rappyr.github.io/Bavi-Geometry-VPM/)** · [Install](#install) · [All features](https://github.com/Rappyr/Bavi-ShapeListPlus/blob/main/Documentation~/features.md) · [Download](https://github.com/Rappyr/Bavi-ShapeListPlus/releases) · [What's new](CHANGELOG.md)
 
-<img src="https://raw.githubusercontent.com/Rappyr/Bavi-Shape-Sliders/main/.github/media/hero.gif" width="830" alt="Bavi ShapeList+: sync blendshapes across your avatar's body and outfit. With Sync by name off, Waist_wide goes to 100 on the body only, and the body shows through the skirt. With Sync by name on, the body, top, belts and skirt all go to 100, and the outfit still fits.">
+<img src="https://raw.githubusercontent.com/Rappyr/Bavi-ShapeListPlus/main/.github/media/hero.gif" width="830" alt="Bavi ShapeList+: sync blendshapes across your avatar's body and outfit. With Sync by name off, Waist_wide goes to 100 on the body only, and the body shows through the skirt. With Sync by name on, the body, top, belts and skirt all go to 100, and the outfit still fits.">
 
 ## Sync the body and the outfit
 
@@ -19,7 +19,7 @@ slider sets the shape on every mesh that has a shape with the same name.
 
 ## Filter a long list
 
-<img src="https://raw.githubusercontent.com/Rappyr/Bavi-Shape-Sliders/main/.github/media/filter.gif" width="830" alt="Filter hundreds of shapes in two ways. By search: mouth wa is typed, only the matching shapes stay, and mouth_wa_1 opens the mouth. By category: the heading PUPIL is opened, and pupil_white inside it changes the pupils.">
+<img src="https://raw.githubusercontent.com/Rappyr/Bavi-ShapeListPlus/main/.github/media/filter.gif" width="830" alt="Filter hundreds of shapes in two ways. By search: mouth wa is typed, only the matching shapes stay, and mouth_wa_1 opens the mouth. By category: the heading PUPIL is opened, and pupil_white inside it changes the pupils.">
 
 - **By search:** type parts of a name. `mouth wa` finds `mouth_wa_1`.
 - **By category:** many avatar creators put headings such as EYE, MOUTH and BROW in the list. Each heading becomes a group
@@ -31,7 +31,7 @@ slider sets the shape on every mesh that has a shape with the same name.
 Make a face with the sliders and press **Save as Clip**. A clip sets every shape that is saved in it. If you chose different
 pupils or lashes for your avatar, leave those categories out, and your expressions do not change them.
 
-<img src="https://raw.githubusercontent.com/Rappyr/Bavi-Shape-Sliders/main/.github/media/clips.png" width="830" alt="Save an expression as a clip. The same smile is saved both ways. With the PUPIL category saved, the smile brings heart pupils back. With PUPIL left out, she smiles and her pupils stay as they are. Below, the clip Smile is edited with sliders in the Clips window.">
+<img src="https://raw.githubusercontent.com/Rappyr/Bavi-ShapeListPlus/main/.github/media/clips.png" width="830" alt="Save an expression as a clip. The same smile is saved both ways. With the PUPIL category saved, the smile brings heart pupils back. With PUPIL left out, she smiles and her pupils stay as they are. Below, the clip Smile is edited with sliders in the Clips window.">
 
 **Clips…** opens a window with the clips your avatar uses. Click one to see it on the avatar, or press **Edit Clip** and
 change it with the same sliders.
@@ -42,7 +42,7 @@ change it with the same sliders.
 - **Copy and Paste:** move shape values from one mesh to another by name.
 - **Default Unity List:** go back to Unity's list at any time.
 
-**[Read how each feature works](https://github.com/Rappyr/Bavi-Shape-Sliders/blob/main/Documentation~/features.md)**
+**[Read how each feature works](https://github.com/Rappyr/Bavi-ShapeListPlus/blob/main/Documentation~/features.md)**
 
 ## Install
 
@@ -50,7 +50,7 @@ change it with the same sliders.
   `https://rappyr.github.io/Bavi-Geometry-VPM/index.json` in *Settings ▸ Packages ▸ Add Repository*), then add
   **Bavi ShapeList+** to your project.
 - **Manual:** download `com.bavi.shapesliders-<version>.zip` from
-  [Releases](https://github.com/Rappyr/Bavi-Shape-Sliders/releases) and unzip it into `Packages/com.bavi.shapesliders`,
+  [Releases](https://github.com/Rappyr/Bavi-ShapeListPlus/releases) and unzip it into `Packages/com.bavi.shapesliders`,
   or import the `.unitypackage`.
 
 Then select a mesh and open its **BlendShapes** foldout.

@@ -1,7 +1,7 @@
 # Builds a release of the package, attached to a GitHub release tagged with package.json's version; its notes are that
 # version's CHANGELOG.md section. Assets: the VPM zip (what VCC installs), a .unitypackage and package.json.
 #
-# Run it from the Actions tab (or: gh workflow run release.yml -R Rappyr/Bavi-Shape-Sliders). By default the release is a
+# Run it from the Actions tab (or: gh workflow run release.yml -R Rappyr/Bavi-ShapeListPlus). By default the release is a
 # draft: check it, publish it, then rebuild the listing (gh workflow run build-listing.yml -R Rappyr/Bavi-Geometry-VPM),
 # which lists this package beside Bavi-Geometry Tools. As Rappyr/Bavi-Geometry-Tools' release (here the repository is
 # the package), without a DLL.
